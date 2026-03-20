@@ -2,10 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://daniele.lain.fyi/publications/gruebel-2026-interactive/</loc>
-    <lastmod>2026-01-01T00:00:00+00:00</lastmod>
+    <loc>https://daniele.lain.fyi/publications/zingg-2026-credential/</loc>
+    <lastmod>2026-02-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://daniele.lain.fyi/publications/index.tex</loc>
+    <lastmod>2026-02-01T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://daniele.lain.fyi/publications/gruebel-2026-interactive/</loc>
     <lastmod>2026-01-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://daniele.lain.fyi/publications/groschupp-2025-can/</loc>
