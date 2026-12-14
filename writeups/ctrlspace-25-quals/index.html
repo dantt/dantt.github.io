@@ -2,15 +2,33 @@
 <html lang="en-us" dir="ltr">
 <head>
   <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ctrl&#43;Space CTF 2025 Quals - HAL-9000 Series | Daniele Lain</title>
+<meta name="description" content="Writeup of the HAL-9000 challenge series from ESA Ctrl&#43;Space CTF 2025 Quals, combining binary exploitation with MCP tool prompt injection and LLM agent security.">
+<link rel="canonical" href="https://daniele.lain.fyi/writeups/ctrlspace-25-quals/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Daniele Lain">
+<meta property="og:title" content="Ctrl&#43;Space CTF 2025 Quals - HAL-9000 Series | Daniele Lain">
+<meta property="og:description" content="Writeup of the HAL-9000 challenge series from ESA Ctrl&#43;Space CTF 2025 Quals, combining binary exploitation with MCP tool prompt injection and LLM agent security.">
+<meta property="og:url" content="https://daniele.lain.fyi/writeups/ctrlspace-25-quals/">
+<meta property="og:image" content="https://daniele.lain.fyi/daniele.jpg">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ctrl&#43;Space CTF 2025 Quals - HAL-9000 Series | Daniele Lain">
+<meta name="twitter:description" content="Writeup of the HAL-9000 challenge series from ESA Ctrl&#43;Space CTF 2025 Quals, combining binary exploitation with MCP tool prompt injection and LLM agent security.">
+<meta name="twitter:image" content="https://daniele.lain.fyi/daniele.jpg">
+<meta name="twitter:creator" content="@_dntt1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Daniele Lain","url":"https://daniele.lain.fyi/"},"dateModified":"2025-11-15T00:00:00+00:00","datePublished":"2025-11-15T00:00:00+00:00","description":"Writeup of the HAL-9000 challenge series from ESA Ctrl+Space CTF 2025 Quals, combining binary exploitation with MCP tool prompt injection and LLM agent security.","headline":"Ctrl+Space CTF 2025 Quals - HAL-9000 Series","url":"https://daniele.lain.fyi/writeups/ctrlspace-25-quals/"}</script>
+
 
     <link rel="stylesheet" href="/css/minireset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="/css/main.min.8d3f753a9ef292db98922de5eb9df4bc5559a571659727a859ebff0d0411c96a.css" integrity="sha256-jT91Op7yktuYki3l6530vFVZpXFllyeoWev/DQQRyWo=" crossorigin="anonymous">
+      <link rel="stylesheet" href="/css/main.min.17b756e710f7f1a3b7d7c733d22bb79d21f9147138c75e3acd3b76b514a4091d.css" integrity="sha256-F7dW5xD38aO318cz0iu3nSH5FHE4x146zTt2tRSkCR0=" crossorigin="anonymous">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -70,7 +88,7 @@ Minimal exploration (e.g., even by asking the agent what features it had) reveal
 <li><code>ProgramRunner</code> to run such executables on the custom VM.</li>
 </ul>
 <p>Further inspection revealed several giveaways towards where the bugs might hide: the <code>ProgramWriter</code> tool had the following description:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span> <span style="color:#e6db74">&#34;&#34;&#34;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span> <span style="color:#e6db74">&#34;&#34;&#34;
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Compile string opcodes to VM bytecode and write to a slot file.
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Parameters
